@@ -1,0 +1,58 @@
+@startuml Classes
+
+State <|-- LockedState
+State <|-- ReadyState
+State <|-- PlayingState
+
+Player o-- State
+
+abstract State {
+player: Player
+State(Player player)
++ {abstract} onLock(): String
++ {abstract} onPlay(): String
++ {abstract} onNext(): String
++ {abstract} onPrevious(): String
+}
+
+class LockedState {
+LockedState(Player player)
++ onLock(): String
++ onPlay(): String
++ onNext(): String
++ onPrevious(): String
+}
+
+class ReadyState {
+ReadyState(Player player)
++ onLock(): String
++ onPlay(): String
++ onNext(): String
++ onPrevious(): String
+}
+
+class PlayingState {
+PlayingState(Player player)
++ onLock(): String
++ onPlay(): String
++ onNext(): String
++ onPrevious(): String
+}
+
+class Player {
+- state: State
+- playing: Boolean
+- playlist: List<String>
+- currentTrack: Integer
++ Player()
++ changeState(state: State): void
++ getState(): State
++ setPlaying(playing: Boolean): void
++ isPlaying(): boolean
++ startPlayback(): String
++ nextTrack(): String
++ previousTrack(): String
++ setCurrentTrackAfterStop(): void
+}
+
+@enduml
